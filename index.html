@@ -1,0 +1,234 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#050b18">
+<title>JARVIS | Control Center</title>
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+body {
+  background: #050b18;
+  color: #d9f5ff;
+  font-family: Arial, sans-serif;
+  min-height: 100vh;
+  padding: 20px;
+  overflow-x: hidden;
+}
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background:
+    linear-gradient(#15334b22 1px,transparent 1px),
+    linear-gradient(90deg,#15334b22 1px,transparent 1px);
+  background-size: 35px 35px;
+  pointer-events: none;
+}
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 1px solid #1b789b;
+  padding-bottom: 18px;
+}
+.logo {
+  color: #38dfff;
+  letter-spacing: 4px;
+  font-size: 23px;
+  font-weight: bold;
+}
+.status {
+  color: #4dffbc;
+  font-size: 11px;
+}
+.hero {
+  text-align: center;
+  padding: 35px 0 25px;
+}
+.hero p {
+  color: #62b6d4;
+  letter-spacing: 3px;
+  font-size: 12px;
+}
+#clock {
+  font-size: clamp(42px, 13vw, 65px);
+  color: #e2faff;
+  margin: 12px 0;
+  text-shadow: 0 0 20px #00bfff;
+}
+#date {
+  color: #8bb9cb;
+}
+.arc {
+  width: 155px;
+  height: 155px;
+  border: 2px solid #20cfff;
+  border-radius: 50%;
+  margin: 25px auto;
+  display: grid;
+  place-items: center;
+  box-shadow: 0 0 20px #00bfff66,
+              inset 0 0 25px #00bfff33;
+  animation: pulse 3s infinite;
+}
+.arc span {
+  font-size: 15px;
+  letter-spacing: 3px;
+  color: #43dcff;
+}
+@keyframes pulse {
+  50% { box-shadow: 0 0 35px #00bfff99,
+    inset 0 0 35px #00bfff55; }
+}
+.section-title {
+  color: #42dfff;
+  font-size: 13px;
+  letter-spacing: 3px;
+  margin: 25px 0 13px;
+}
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2,1fr);
+  gap: 12px;
+}
+.card {
+  background: #0c1b2c;
+  border: 1px solid #176080;
+  border-radius: 12px;
+  padding: 18px 14px;
+  min-height: 100px;
+  box-shadow: inset 0 0 15px #008bba11;
+}
+.card h3 {
+  color: #74dfff;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+.card p {
+  margin-top: 12px;
+  font-size: 20px;
+}
+button {
+  background: #0b2437;
+  color: #45dfff;
+  border: 1px solid #24bde9;
+  border-radius: 8px;
+  padding: 12px;
+  width: 100%;
+  margin-top: 15px;
+  font-weight: bold;
+}
+footer {
+  text-align: center;
+  color: #537c91;
+  font-size: 10px;
+  margin-top: 35px;
+  letter-spacing: 2px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">J.A.R.V.I.S.</div>
+  <div class="status">● SYSTEM ONLINE</div>
+</header>
+
+<div class="hero">
+  <p>PERSONAL CONTROL CENTER</p>
+  <div id="clock">00:00:00</div>
+  <div id="date">Loading date...</div>
+  <div class="arc">
+    <span>JARVIS<br>AI CORE</span>
+  </div>
+  <p>ALL SYSTEMS OPERATIONAL</p>
+</div>
+
+<div class="section-title">SYSTEM OVERVIEW</div>
+<div class="grid">
+  <div class="card">
+    <h3>◈ SYSTEM</h3>
+    <p>ONLINE</p>
+  </div>
+  <div class="card">
+    <h3>◈ BATTERY</h3>
+    <p id="battery">--</p>
+  </div>
+  <div class="card">
+    <h3>◈ NETWORK</h3>
+    <p id="network">CHECKING</p>
+  </div>
+  <div class="card">
+    <h3>◈ DEVICE</h3>
+    <p>MOBILE</p>
+  </div>
+</div>
+
+<div class="section-title">QUICK COMMANDS</div>
+<div class="grid">
+  <div class="card">
+    <h3>◈ GOOGLE</h3>
+    <button onclick="window.open('https://google.com')">
+      OPEN
+    </button>
+  </div>
+  <div class="card">
+    <h3>◈ YOUTUBE</h3>
+    <button onclick="window.open('https://youtube.com')">
+      OPEN
+    </button>
+  </div>
+</div>
+
+<footer>JARVIS INTERFACE · VERSION 1.0</footer>
+
+<script>
+function updateClock() {
+  const now = new Date();
+  document.getElementById("clock").textContent =
+    now.toLocaleTimeString("en-IN");
+  document.getElementById("date").textContent =
+    now.toLocaleDateString("en-IN", {
+      weekday: "long",
+      day: "numeric",
+      month: "long",
+      year: "numeric"
+    });
+}
+updateClock();
+setInterval(updateClock, 1000);
+
+document.getElementById("network").textContent =
+  navigator.onLine ? "CONNECTED" : "OFFLINE";
+
+window.addEventListener("online", () => {
+  document.getElementById("network").textContent = "CONNECTED";
+});
+window.addEventListener("offline", () => {
+  document.getElementById("network").textContent = "OFFLINE";
+});
+
+if ("getBattery" in navigator) {
+  navigator.getBattery().then(battery => {
+    function showBattery() {
+      document.getElementById("battery").textContent =
+        Math.round(battery.level * 100) + "%";
+    }
+    showBattery();
+    battery.addEventListener("levelchange", showBattery);
+  }).catch(() => {
+    document.getElementById("battery").textContent = "N/A";
+  });
+} else {
+  document.getElementById("battery").textContent = "N/A";
+}
+</script>
+
+</body>
+</html>
